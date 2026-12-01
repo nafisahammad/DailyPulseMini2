@@ -15,8 +15,8 @@ struct DailyRecord: Identifiable {
     init(id: String = "", data: [String: Any] = [:]) {
         self.id = id
         prayers = data["prayers"] as? [String: Bool] ?? [:]
-        waterMl = data["waterMl"] as? Int ?? 0
-        sleepHours = data["sleepHours"] as? Double ?? 0
+        waterMl = (data["waterMl"] as? NSNumber)?.intValue ?? 0
+        sleepHours = (data["sleepHours"] as? NSNumber)?.doubleValue ?? 0
         sleepQuality = data["sleepQuality"] as? String ?? "Good"
     }
 }
@@ -46,4 +46,8 @@ struct PrayerTimes: Decodable {
         default: return Isha
         }
     }
+}
+
+struct PrayerErrorResponse: Decodable {
+    let data: String
 }
